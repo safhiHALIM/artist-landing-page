@@ -1,0 +1,562 @@
+/*
+    README: Webflow Compatibility
+
+    This CSS file uses variables and a BEM-like class structure that is easy to manage in Webflow.
+    - CSS Variables: Colors, fonts, and shadows are defined as CSS variables at the root level. In Webflow, 
+      these would be set up as Global Swatches and variables.
+    - Class Naming: The classes (.section__element--modifier) are designed to be used as combo classes in Webflow.
+    - Interactions: The animations (hover effects, fade-ins) are built with CSS transitions. In Webflow, these would be 
+      recreated using the Interactions panel (e.g., "Element Trigger: Hover" or "Element Trigger: Scroll into View").
+*/
+
+/* ======================= Base & Variables ======================= */
+:root {
+    --bg: #F7F9FA;
+    --text-main: #111;
+    --muted: #666;
+    --accent: #111;
+    --card: #FFFFFF;
+    --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.05);
+    
+    --font-primary: 'Inter', sans-serif; /* A placeholder font */
+    --font-secondary: 'Playfair Display', serif; /* A placeholder font */
+
+    --border-radius: 26px;
+    --transition-smooth: 350ms ease;
+}
+
+/* A simple reset and base styles */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--bg);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-secondary);
+    font-weight: 700;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ======================= Reusable Components ======================= */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.section {
+    padding: clamp(80px, 10vw, 120px) 0;
+}
+
+.section__title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.grid {
+    display: grid;
+    gap: 2rem;
+}
+
+.button {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+    border: 1px solid transparent;
+}
+
+.button--primary {
+    background-color: var(--accent);
+    color: var(--bg);
+}
+
+.button--primary:hover {
+    background-color: transparent;
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.button--secondary {
+    border: 1px solid var(--accent);
+    color: var(--accent);
+}
+
+.button--secondary:hover {
+    background-color: var(--accent);
+    color: var(--bg);
+}
+
+/* Animation on scroll */
+.fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ======================= Header ======================= */
+.header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 1rem 0;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav__logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.nav__list {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav__link {
+    font-weight: 500;
+    position: relative;
+    padding-bottom: 0.3rem;
+}
+
+.nav__link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent);
+    transition: var(--transition-smooth);
+}
+
+.nav__link:hover::after {
+    width: 100%;
+}
+
+.nav__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nav__toggle {
+    display: none; /* Hidden on desktop */
+    cursor: pointer;
+    width: 24px;
+    height: 18px;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.nav__toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--accent);
+    transition: var(--transition-smooth);
+}
+
+
+/* ======================= Hero Section ======================= */
+.hero__container {
+    align-items: center;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+}
+
+.hero__title {
+    font-size: clamp(3rem, 7vw, 5rem);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+}
+
+.hero__tagline {
+    font-size: 1.2rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+}
+
+.hero__socials {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.social__link {
+    font-weight: 600;
+}
+
+.hero__image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero__image {
+    width: 80%;
+    border-radius: var(--border-radius);
+    object-fit: cover;
+    box-shadow: var(--shadow-soft);
+}
+
+
+/* ======================= Mini Gallery Strip ======================= */
+.mini-gallery {
+    padding: 2rem 0;
+    overflow: hidden;
+}
+
+.mini-gallery__container {
+    width: 100%;
+}
+
+.mini-gallery__wrapper {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1rem;
+    /* This will be handled by JS for smooth scroll */
+    overflow-x: auto; 
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+}
+.mini-gallery__wrapper::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+.mini-gallery__img {
+    height: 150px;
+    border-radius: 12px;
+    transition: var(--transition-smooth);
+}
+
+.mini-gallery__img:hover {
+    transform: scale(1.05);
+}
+
+
+/* ======================= About Me Section ======================= */
+.about__container {
+    grid-template-columns: 1fr 0.8fr;
+    align-items: center;
+}
+
+.about__description {
+    margin: 1.5rem 0;
+    max-width: 50ch;
+}
+
+.about__categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-weight: 500;
+}
+
+.about__visual {
+    position: relative;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about__image-card {
+    width: 80%;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+}
+.about__image-card img{
+    transition: transform 0.5s ease;
+}
+
+.about__image-card:hover img{
+    transform: scale(1.1);
+}
+
+/* ======================= Stats Block ======================= */
+.stats {
+    background-color: var(--card);
+}
+.stats__container {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    text-align: center;
+}
+.stat__number {
+    font-size: 2.5rem;
+}
+.stat__label {
+    color: var(--muted);
+}
+
+
+/* ======================= Gallery / Portfolio Grid ======================= */
+.gallery__grid {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+}
+
+.gallery__card {
+    background-color: var(--card);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition-smooth);
+}
+
+.gallery__card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+}
+
+.gallery__img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+.gallery__card:hover .gallery__img {
+    transform: scale(1.05);
+}
+
+.gallery__card-content {
+    padding: 1.5rem;
+}
+
+.gallery__card-title {
+    font-size: 1.3rem;
+    margin-bottom: 0.2rem;
+}
+
+.gallery__card-category {
+    color: var(--muted);
+}
+
+/* ======================= Services Section ======================= */
+.services__grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+.service__card {
+    padding: 2.5rem;
+    border: 1px solid #eee;
+    border-radius: var(--border-radius);
+    transition: var(--transition-smooth);
+}
+.service__card:hover {
+    border-color: transparent;
+    background-color: var(--card);
+    box-shadow: var(--shadow-soft);
+    transform: translateY(-5px);
+}
+.service__title {
+    margin-bottom: 1rem;
+}
+
+/* ======================= Testimonials Slider ======================= */
+.testimonial__slider {
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto;
+    background: var(--card);
+    padding: 3rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+    overflow: hidden;
+}
+.testimonial__slides {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+.testimonial__slide {
+    min-width: 100%;
+    opacity: 0;
+    transition: opacity 0.5s;
+    position: absolute;
+    top: 3rem;
+    left: 0;
+    right: 0;
+    padding: 0 3rem;
+}
+.testimonial__slide.active {
+    opacity: 1;
+    position: relative;
+}
+.testimonial__slide p {
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 1rem;
+}
+.testimonial__dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+.testimonial__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ddd;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+.testimonial__dot.active {
+    background: var(--accent);
+}
+
+/* ======================= Footer ======================= */
+.footer {
+    background-color: var(--card);
+    padding-top: 4rem;
+}
+
+.footer__container {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    padding-bottom: 4rem;
+}
+
+.footer__logo {
+    font-size: 2rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.footer h4 {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.footer__links ul li {
+    margin-bottom: 0.5rem;
+}
+
+.footer__links a:hover {
+    text-decoration: underline;
+}
+
+.footer__copy {
+    text-align: center;
+    padding: 1.5rem 0;
+    border-top: 1px solid #eee;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+
+/* ======================= Responsive Design ======================= */
+
+@media (max-width: 1024px) {
+    .hero__container, .about__container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .hero__content {
+        order: 2;
+    }
+    .hero__image-container, .about__visual {
+        order: 1;
+        margin-bottom: 3rem;
+    }
+    .hero__socials, .about__categories {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 640px) {
+    .nav__menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100vh;
+        background-color: var(--card);
+        z-index: 100;
+        transition: var(--transition-smooth);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .nav__menu.active {
+        right: 0;
+    }
+    .nav__list {
+        flex-direction: column;
+        text-align: center;
+        gap: 3rem;
+    }
+    .nav__link {
+        font-size: 1.5rem;
+    }
+    .nav__toggle {
+        display: flex;
+        z-index: 101;
+    }
+
+    /* Animated hamburger icon */
+    .nav__toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+    .nav__toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+    .nav__toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+    }
+
+    .nav .button--primary {
+        display: none; /* Hide Hire Me on mobile nav bar */
+    }
+
+    .hero__title {
+        font-size: 2.5rem;
+    }
+}

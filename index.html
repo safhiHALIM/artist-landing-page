@@ -1,0 +1,249 @@
+<!--
+    README: Webflow Compatibility
+
+    This HTML file is structured to be easily migrated to Webflow.
+    - Class Naming: Uses a BEM-like convention (.section__element--modifier) that is Webflow-friendly.
+    - CMS Integration: Sections like "Gallery / Portfolio Grid" and "Testimonials Slider" are marked with comments 
+      to indicate where a Webflow Collection List would be used. For example: <!-- CMS: Portfolio Collection -->
+    - Structure: The layout is built with divs and semantic HTML5 tags that map directly to Webflow's elements.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ava Sinclair | Artist Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ======================= Header ======================= -->
+    <header class="header sticky">
+        <nav class="nav container">
+            <a href="#" class="nav__logo">AS</a>
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="#home" class="nav__link">Home</a></li>
+                    <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
+                    <li class="nav__item"><a href="#gallery" class="nav__link">Gallery</a></li>
+                    <li class="nav__item"><a href="#services" class="nav__link">Services</a></li>
+                    <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
+                </ul>
+            </div>
+            <div class="nav__actions">
+                <a href="#" class="button button--primary">Hire Me</a>
+                <div class="nav__toggle" id="nav-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ======================= Hero Section ======================= -->
+        <section class="hero section" id="home">
+            <div class="hero__container container grid">
+                <div class="hero__content">
+                    <h1 class="hero__title">Hi, I Am Ava Sinclair</h1>
+                    <p class="hero__tagline">Crafting visual stories through design and motion.</p>
+                    <div class="hero__socials">
+                        <a href="#" class="social__link">IG</a>
+                        <a href="#" class="social__link">BE</a>
+                        <a href="#" class="social__link">DR</a>
+                    </div>
+                    <a href="#gallery" class="button button--secondary">Explore My Work</a>
+                </div>
+                <div class="hero__image-container">
+                    <img src="image/Ида Мартин_ Дети Шини.jpg" alt="Portrait of Ava Sinclair" class="hero__image" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= Mini Gallery Strip ======================= -->
+        <section class="mini-gallery section">
+            <div class="mini-gallery__container">
+                <div class="mini-gallery__wrapper">
+                    <img src="image/room drawing.jpg" alt="Artwork 1" class="mini-gallery__img" loading="lazy">
+                    <img src="image/Shadow art.jpg" alt="Artwork 2" class="mini-gallery__img" loading="lazy">
+                    <img src="image/téléchargement (1).jpg" alt="Artwork 3" class="mini-gallery__img" loading="lazy">
+                    <img src="image/téléchargement (2).jpg" alt="Artwork 4" class="mini-gallery__img" loading="lazy">
+                    <img src="image/téléchargement (3).jpg" alt="Artwork 5" class="mini-gallery__img" loading="lazy">
+                    <img src="image/téléchargement.jpg" alt="Artwork 6" class="mini-gallery__img" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= About Me Section ======================= -->
+        <section class="about section" id="about">
+            <div class="about__container container grid">
+                <div class="about__content">
+                    <h2 class="section__title">A Bit About Me</h2>
+                    <p class="about__description">
+                        I'm a multidisciplinary artist with a passion for creating beautiful, functional, and user-centered digital experiences. I thrive on bringing ideas to life, from initial concept to final execution.
+                    </p>
+                    <ul class="about__categories">
+                        <li>Fashion</li>
+                        <li>Photography</li>
+                        <li>Digital Art</li>
+                        <li>Music</li>
+                    </ul>
+                </div>
+                <div class="about__visual">
+                    <div class="about__image-card">
+                         <img src="image/Shadow art.jpg" alt="Abstract 3D object" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= Stats Block ======================= -->
+        <section class="stats section">
+            <div class="stats__container container grid">
+                <div class="stat__item">
+                    <h3 class="stat__number">98%</h3>
+                    <p class="stat__label">Client Satisfaction</p>
+                </div>
+                <div class="stat__item">
+                    <h3 class="stat__number">+120</h3>
+                    <p class="stat__label">Projects Completed</p>
+                </div>
+                <div class="stat__item">
+                    <h3 class="stat__number">10</h3>
+                    <p class="stat__label">Years of Experience</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= Gallery / Portfolio Grid ======================= -->
+        <section class="gallery section" id="gallery">
+            <div class="gallery__container container">
+                <h2 class="section__title">My Portfolio</h2>
+                <!-- CMS: Portfolio Collection -->
+                <div class="gallery__grid">
+                    <!-- CMS Item -->
+                    <div class="gallery__card">
+                        <img src="image/room drawing.jpg" alt="Project Title" class="gallery__img" loading="lazy">
+                        <div class="gallery__card-content">
+                            <h3 class="gallery__card-title">Project One</h3>
+                            <p class="gallery__card-category">Branding</p>
+                        </div>
+                    </div>
+                    <!-- CMS Item -->
+                    <div class="gallery__card">
+                        <img src="image/Shadow art.jpg" alt="Project Title" class="gallery__img" loading="lazy">
+                        <div class="gallery__card-content">
+                            <h3 class="gallery__card-title">Project Two</h3>
+                            <p class="gallery__card-category">Web Design</p>
+                        </div>
+                    </div>
+                    <!-- CMS Item -->
+                    <div class="gallery__card">
+                        <img src="image/téléchargement (1).jpg" alt="Project Title" class="gallery__img" loading="lazy">
+                        <div class="gallery__card-content">
+                            <h3 class="gallery__card-title">Project Three</h3>
+                            <p class="gallery__card-category">Illustration</p>
+                        </div>
+                    </div>
+                    <div class="gallery__card">
+                        <img src="image/téléchargement (2).jpg" alt="Project Title" class="gallery__img" loading="lazy">
+                        <div class="gallery__card-content">
+                            <h3 class="gallery__card-title">Project Four</h3>
+                            <p class="gallery__card-category">Photography</p>
+                        </div>
+                    </div>
+                     <div class="gallery__card">
+                        <img src="image/téléchargement (3).jpg" alt="Project Title" class="gallery__img" loading="lazy">
+                        <div class="gallery__card-content">
+                            <h3 class="gallery__card-title">Project Five</h3>
+                            <p class="gallery__card-category">Branding</p>
+                        </div>
+                    </div>
+                     <div class="gallery__card">
+                        <img src="image/téléchargement.jpg" alt="Project Title" class="gallery__img" loading="lazy">
+                        <div class="gallery__card-content">
+                            <h3 class="gallery__card-title">Project Six</h3>
+                            <p class="gallery__card-category">Animation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= Services Section ======================= -->
+        <section class="services section" id="services">
+            <div class="services__container container">
+                <h2 class="section__title">What I Do</h2>
+                <div class="services__grid">
+                    <div class="service__card">
+                        <h3 class="service__title">Branding</h3>
+                        <p class="service__description">Creating memorable brand identities that stand out.</p>
+                    </div>
+                    <div class="service__card">
+                        <h3 class="service__title">Illustration</h3>
+                        <p class="service__description">Custom illustrations for digital and print media.</p>
+                    </div>
+                    <div class="service__card">
+                        <h3 class="service__title">Web Design</h3>
+                        <p class="service__description">Designing beautiful and intuitive user experiences.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= Testimonials Slider ======================= -->
+        <section class="testimonials section">
+             <h2 class="section__title">Kind Words</h2>
+            <!-- CMS: Testimonials Collection -->
+            <div class="testimonial__slider container">
+                <div class="testimonial__slides">
+                    <!-- CMS Item -->
+                    <div class="testimonial__slide active">
+                        <p>"Ava's work exceeded all expectations. A true professional with an amazing eye for detail."</p>
+                        <h4>- Jane Doe, CEO of TechCorp</h4>
+                    </div>
+                    <!-- CMS Item -->
+                    <div class="testimonial__slide">
+                        <p>"An absolute pleasure to work with. The final product was stunning and delivered on time."</p>geo
+                        <h4>- John Smith, Art Director</h4>
+                    </div>
+                </div>
+                <div class="testimonial__dots"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ======================= Footer ======================= -->
+    <footer class="footer" id="contact">
+        <div class="footer__container container grid">
+            <div class="footer__brand">
+                <a href="#" class="footer__logo">AS</a>
+                <p>Visual stories, beautifully told.</p>
+            </div>
+            <div class="footer__links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#services">Services</a></li>
+                </ul>
+            </div>
+            <div class="footer__socials">
+                <h4>Connect</h4>
+                 <div class="hero__socials">
+                        <a href="#" class="social__link">IG</a>
+                        <a href="#" class="social__link">BE</a>
+                        <a href="#" class="social__link">DR</a>
+                    </div>
+            </div>
+        </div>
+        <div class="footer__copy">
+            &copy; 2025 Ava Sinclair. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
