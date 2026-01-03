@@ -56,20 +56,39 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // ======================= Fade-up on Scroll =======================
-    const fadeUpElements = document.querySelectorAll('.section'); // You can make this more granular
+    const sections = document.querySelectorAll('.section');
 
-    const observer = new IntersectionObserver((entries) => {
+    const observer = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
+                // If the intersecting element is the gallery, handle staggered children
+                if (entry.target.id === 'gallery') {
+                    const galleryCards = entry.target.querySelectorAll('.gallery__card');
+                    galleryCards.forEach((card, index) => {
+                        setTimeout(() => {
+                            card.classList.add('visible');
+                        }, index * 100); // 100ms delay between each card
+                    });
+                } else {
+                    // Handle all other sections normally
+                    entry.target.classList.add('visible');
+                }
+                // Unobserve the element after it has become visible
+                observer.unobserve(entry.target);
             }
         });
     }, {
         threshold: 0.1 // Trigger when 10% of the element is visible
     });
-    
-    fadeUpElements.forEach(el => {
-        el.classList.add('fade-up');
+
+    // Set up initial state for animations
+    sections.forEach(el => {
+        if (el.id === 'gallery') {
+            const galleryCards = el.querySelectorAll('.gallery__card');
+            galleryCards.forEach(card => card.classList.add('fade-up'));
+        } else {
+            el.classList.add('fade-up');
+        }
         observer.observe(el);
     });
     
@@ -106,5 +125,67 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // ======================= Letter Animation for Titles =======================
+    const animatedTitles = document.querySelectorAll('.section__title, .hero__title');
 
+    animatedTitles.forEach(title => {
+        const text = title.textContent;
+        const letters = text.split('');
+        
+        title.innerHTML = ''; // Clear original text
+        
+        letters.forEach(letter => {
+            const span = document.createElement('span');
+            span.textContent = letter;
+            span.classList.add('letter');
+            // Handle spaces
+            if (letter === ' ') {
+                span.style.width = '0.5em'; 
+            }
+            title.appendChild(span);
+        });
+
+        // Animate hero title immediately
+        if (title.classList.contains('hero__title')) {
+            const spans = title.querySelectorAll('.letter');
+            spans.forEach((span, index) => {
+                setTimeout(() => {
+                    span.classList.add('visible');
+                }, index * 50); // Faster animation for hero title
+            });
+        }
+    });
+
+    const titleObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const title = entry.target;
+                const spans = title.querySelectorAll('.letter');
+                
+                spans.forEach((span, index) => {
+                    setTimeout(() => {
+                        span.classList.add('visible');
+                    }, index * 80); // Stagger the animation
+                });
+                
+                observer.unobserve(title); // Animate only once
+            }
+        });
+    }, { threshold: 0.5 });
+
+    // Observe all section titles (excluding hero title which animates on load)
+    document.querySelectorAll('.section__title').forEach(title => {
+        titleObserver.observe(title);
+    });
+
+    // ======================= Scroll Progress Bar =======================
+    const progressBar = document.querySelector('.scroll-progress-bar');
+    
+    function updateProgressBar() {
+        const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollProgress = (window.pageYOffset / totalHeight) * 100;
+        progressBar.style.width = scrollProgress + '%';
+    }
+
+    window.addEventListener('scroll', updateProgressBar);
 });
